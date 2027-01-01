@@ -2,9 +2,9 @@
 
 <h1 align="center">Stratum CC developer guides</h1>
 <p align="center"><b>Tested code to connect applications to PostgreSQL, MySQL / MariaDB, Redis / Valkey, MongoDB and SQL Server clusters run by Stratum CC</b></p>
-<p align="center"><a href="https://stratumcc.com/resources/#releases"><img src="https://img.shields.io/badge/release-1.9.235-6d4aff?style=for-the-badge" alt="Latest release"></a> <a href="https://docs.stratumcc.com/"><img src="https://img.shields.io/badge/docs-docs.stratumcc.com-2dd4bf?style=for-the-badge" alt="Documentation"></a> <a href="https://stratumcc.com/"><img src="https://img.shields.io/badge/web-stratumcc.com-1e1b4b?style=for-the-badge" alt="Website"></a></p>
+<p align="center"><a href="https://stratumcc.com/resources/#releases"><img src="https://img.shields.io/badge/release-1.9.236-6d4aff?style=for-the-badge" alt="Latest release"></a> <a href="https://docs.stratumcc.com/"><img src="https://img.shields.io/badge/docs-docs.stratumcc.com-2dd4bf?style=for-the-badge" alt="Documentation"></a> <a href="https://stratumcc.com/"><img src="https://img.shields.io/badge/web-stratumcc.com-1e1b4b?style=for-the-badge" alt="Website"></a></p>
 
-Each folder holds the sample code of one chapter of the free [developer guides](https://stratumcc.com/developers-guide/): core driver first, then the connection pool, then the framework. Every sample connects through the cluster's **HA endpoint** (one virtual IP that always leads to the node that takes writes), checks the server certificate against the **cluster's own CA**, and retries a failed transaction without writing it twice. Every sample was run against real clusters on Stratum CC 1.9.235.
+Each folder holds the sample code of one chapter of the free [developer guides](https://stratumcc.com/developers-guide/): core driver first, then the connection pool, then the framework. Every sample connects through the cluster's **HA endpoint** (one virtual IP that always leads to the node that takes writes), checks the server certificate against the **cluster's own CA**, and retries a failed transaction without writing it twice. Every sample was run against real clusters on Stratum CC 1.9.236.
 
 > **Never lose the data: it is the main principle of Stratum CC.**
 
