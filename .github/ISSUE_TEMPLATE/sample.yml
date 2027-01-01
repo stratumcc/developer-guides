@@ -1,0 +1,19 @@
+name: Sample code problem
+description: A sample that does not build, does not run or does not match the guide.
+labels: [sample-code]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The path of the sample in this repository.
+      placeholder: postgresql/python/orders.py
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: The error or the wrong result, and the driver and language version. Remove passwords and addresses first.
+    validations:
+      required: true

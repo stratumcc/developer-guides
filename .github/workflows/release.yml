@@ -1,0 +1,32 @@
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0, pinned
+      - name: Public PDF guides
+        run: |
+          set -euo pipefail
+          mkdir -p assets && cd assets
+          for u in https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf; do
+            curl -fsSLO "$u"
+            head -c 5 "$(basename "$u")" | grep -q '%PDF-' || { echo "not a PDF: $u"; exit 1; }
+          done
+      - name: Create or refresh the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          V=$(cat VERSION)
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release edit "v$V" --notes-file RELEASE_NOTES.md --draft=false --target "$GITHUB_SHA"
+            gh release upload "v$V" assets/* --clobber
+          else
+            gh release create "v$V" assets/* --title "Stratum CC $V" --notes-file RELEASE_NOTES.md --target "$GITHUB_SHA"
+          fi

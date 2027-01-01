@@ -1,0 +1,10 @@
+production:
+  adapter: sqlserver
+  dataserver: erp-sqlserver # freetds.conf entry with encryption and ca file
+  database: erp
+  username: erp_app
+  password: <%= ENV["DB_PASSWORD"] %>
+  login_timeout: 5
+  timeout: 30
+  pool: 10
+  appname: erp-rails

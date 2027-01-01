@@ -1,0 +1,19 @@
+production:
+  clients:
+    default:
+      database: catalog
+      hosts:
+        - 192.0.2.50:27017
+      options:
+        user: catalog_app
+        password: <%= ENV.fetch("DB_PASSWORD") %>
+        auth_source: admin
+        direct_connection: true
+        ssl: true
+        ssl_ca_cert: /etc/myapp/certs/catalog-mongo-ca.crt
+        write:
+          w: majority
+        connect_timeout: 5
+        server_selection_timeout: 15
+        max_pool_size: 50
+        min_pool_size: 5

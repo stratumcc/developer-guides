@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:sqlserver://192.0.2.50:1433;databaseName=erp
+    username: erp_app
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-timeout: 5000
+      max-lifetime: 600000
+      maximum-pool-size: 20
+      data-source-properties:
+        encrypt: strict
+        trustStore: /etc/myapp/certs/erp-sqlserver-ca.p12
+        trustStoreType: PKCS12
+        trustStorePassword: ${TRUSTSTORE_PASSWORD}
+        loginTimeout: "5"

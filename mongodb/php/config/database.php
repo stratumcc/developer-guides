@@ -1,0 +1,20 @@
+'connections' => [
+    'mongodb' => [
+        'driver'   => 'mongodb',
+        'dsn'      => env('MONGODB_URI'),
+        'database' => 'catalog',
+        'options'  => [
+            'directConnection'         => true,
+            'username'                 => env('DB_USERNAME'),
+            'password'                 => env('DB_PASSWORD'),
+            'authSource'               => 'admin',
+            'tls'                      => true,
+            'tlsCAFile'                => env('MONGODB_CA'),
+            'tlsAllowInvalidHostnames' => true,
+            'w'                        => 'majority',
+            'retryWrites'              => true,
+            'connectTimeoutMS'         => 5000,
+            'serverSelectionTimeoutMS' => 15000,
+        ],
+    ],
+],

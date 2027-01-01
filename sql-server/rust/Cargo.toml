@@ -1,0 +1,12 @@
+[dependencies]
+axum = "0.8"
+bb8 = "0.9"
+bb8-tiberius = { version = "0.17", features = ["tls"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+
+[dependencies.tiberius]
+version = "0.13"
+default-features = false
+features = ["rustls", "tds73"]

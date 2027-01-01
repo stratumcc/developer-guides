@@ -1,0 +1,2 @@
+jdbc:mariadb://192.0.2.50:3306/orders?sslMode=verify-ca
+  &serverSslCert=/etc/myapp/certs/orders-galera-ca.crt&connectTimeout=5000

@@ -1,0 +1,13 @@
+production:
+  adapter: postgresql
+  host: 192.0.2.50
+  port: 5432
+  database: billing
+  username: billing_app
+  password: <%= ENV["DB_PASSWORD"] %>
+  sslmode: verify-ca
+  sslrootcert: /etc/myapp/certs/billing-pg-ca.crt
+  connect_timeout: 5
+  pool: 10
+  idle_timeout: 300
+  connection_retries: 3

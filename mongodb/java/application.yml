@@ -1,0 +1,17 @@
+spring:
+  mongodb:
+    host: 192.0.2.50
+    port: 27017
+    database: catalog
+    username: catalog_app
+    password: ${DB_PASSWORD}
+    authentication-database: admin
+    ssl:
+      enabled: true
+      bundle: catalog-mongo
+  ssl:
+    bundle:
+      pem:
+        catalog-mongo:
+          truststore:
+            certificate: file:/etc/myapp/certs/catalog-mongo-ca.crt

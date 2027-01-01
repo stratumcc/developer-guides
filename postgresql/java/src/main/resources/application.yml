@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://192.0.2.50:5432/billing
+    username: billing_app
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 5000
+      max-lifetime: 300000
+      keepalive-time: 60000
+      data-source-properties:
+        sslmode: verify-ca
+        sslrootcert: /etc/myapp/certs/billing-pg-ca.crt
+        connectTimeout: 5

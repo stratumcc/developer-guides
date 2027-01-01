@@ -1,0 +1,12 @@
+production:
+  adapter: trilogy # or mysql2
+  host: 192.0.2.50
+  port: 3306
+  database: orders
+  username: orders_app
+  password: <%= ENV["DB_PASSWORD"] %>
+  ssl_mode: verify_ca
+  ssl_ca: /etc/myapp/certs/orders-galera-ca.crt # mysql2 adapter: sslca
+  connect_timeout: 5
+  read_timeout: 30
+  pool: 10

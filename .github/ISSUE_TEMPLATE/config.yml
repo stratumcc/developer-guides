@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Developer guides
+    url: https://stratumcc.com/developers-guide/
+    about: The five developer guides, with every sample explained.
+  - name: Security issue
+    url: https://github.com/stratumcc/developer-guides/blob/main/SECURITY.md
+    about: Report security issues privately by e-mail, never in a public issue.
+  - name: Support
+    url: https://stratumcc.com/support/
+    about: Questions about installing or using Stratum CC.
