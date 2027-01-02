@@ -1,6 +1,6 @@
 # Redis and Valkey: Rust redis-rs and Axum
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use the redis crate 1.x with the features `tokio-rustls-comp`, `tls-rustls-insecure` and `connection-manager`, and the rustls crate 0.23, whose crypto provider the application installs once. The second feature adds `set_danger_accept_invalid_hostnames`, which skips only the host name check: the chain is still checked against the cluster CA.
@@ -29,11 +29,11 @@ use redis::{
     RedisConnectionInfo, RedisResult, TlsCertificates,
 };
 
-const HOST: &str = "192.0.2.50"; // HA endpoint: always the current master
+const HOST: &str = "192.0.2.50"; // Stratum HA: always the current master
 const PORT: u16 = 6379;
 const CA_FILE: &str = "/etc/myapp/certs/session-cache-ca.crt";
 
-/// A client for the HA endpoint: TLS with the cluster CA, password.
+/// A client for Stratum HA: TLS with the cluster CA, password.
 pub fn connect() -> RedisResult<Client> {
     // redis-rs leaves the rustls crypto provider to the application.
     // Err only means that a provider is already installed.
@@ -203,7 +203,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, the `sentinel` feature adds `SentinelClientBuilder`, which asks the three Sentinels (port 26379) for the master, with its own TLS settings, certificates and passwords for the Sentinels and the data nodes.
+> Without Stratum HA, the `sentinel` feature adds `SentinelClientBuilder`, which asks the three Sentinels (port 26379) for the master, with its own TLS settings, certificates and passwords for the Sentinels and the data nodes.
 
 ---
 

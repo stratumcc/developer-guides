@@ -1,6 +1,6 @@
 # Microsoft SQL Server: Ruby tiny_tds and Rails (activerecord-sqlserver-adapter)
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 tiny_tds uses FreeTDS (a current 1.x release, built with OpenSSL or GnuTLS), and TLS is set in `freetds.conf`, not in Ruby. With `ca file` set, FreeTDS checks the chain and the host name (`check certificate hostname` is on by default), also through the HA address.
@@ -122,7 +122,7 @@ Rails reconnects after a lost connection, but a transaction cut by a failover mu
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`host = 192.0.2.11` in freetds.conf), then change the address after every switchover or failover. The full check works there too.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`host = 192.0.2.11` in freetds.conf), then change the address after every switchover or failover. The full check works there too.
 
 ---
 

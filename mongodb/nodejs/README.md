@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: JavaScript Node.js driver, Express and Mongoose
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use the `mongodb` package 7.x or 8.x. The `auth` option keeps the password out of the URI, so it needs no encoding (in a URI use `encodeURIComponent`).
@@ -12,7 +12,7 @@ Use the `mongodb` package 7.x or 8.x. The `auth` option keeps the password out o
 ```javascript
 const { MongoClient } = require('mongodb');
 
-const URI = 'mongodb://192.0.2.50:27017/'; // HA endpoint
+const URI = 'mongodb://192.0.2.50:27017/'; // Stratum HA
 const CA_FILE = '/etc/myapp/certs/catalog-mongo-ca.crt';
 
 const OPTIONS = {
@@ -159,7 +159,7 @@ Mongoose passes the TLS options to the driver; `user` and `pass` are its names f
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, list the members with `replicaSet: 'catalog-mongo'` and leave the host name check on: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, list the members with `replicaSet: 'catalog-mongo'` and leave the host name check on: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

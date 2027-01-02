@@ -14,7 +14,7 @@
 using bsoncxx::builder::basic::kvp;
 using bsoncxx::builder::basic::make_document;
 
-const std::string kHost = "192.0.2.50:27017";  // HA endpoint
+const std::string kHost = "192.0.2.50:27017";  // Stratum HA
 const std::string kCaFile = "/etc/myapp/certs/catalog-mongo-ca.crt";
 
 std::string percent_encode(const std::string& s) {

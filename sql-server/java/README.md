@@ -1,6 +1,6 @@
 # Microsoft SQL Server: Java mssql-jdbc, HikariCP and Spring Boot
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Microsoft JDBC Driver for SQL Server (mssql-jdbc 12.x or later) with Java 11 or later. The driver reads the CA from a trust store file; `encrypt=strict` (mssql-jdbc 11.2 and later) always checks the certificate and the name.
@@ -175,7 +175,7 @@ Run writes through a helper like `Db.withRetry` above (or a retry template) so a
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`jdbc:sqlserver://192.0.2.11:1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `applicationIntent=ReadOnly`.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`jdbc:sqlserver://192.0.2.11:1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `applicationIntent=ReadOnly`.
 
 ---
 

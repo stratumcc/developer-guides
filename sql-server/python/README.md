@@ -1,6 +1,6 @@
 # Microsoft SQL Server: Python pyodbc, SQLAlchemy and Django (mssql-django)
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 pyodbc 5.x with ODBC Driver 18 for SQL Server, SQLAlchemy 2.x and mssql-django for Django 5.2 or later. Microsoft's newer `mssql-python` driver is generally available and accepts the same `Encrypt` and `TrustServerCertificate` keywords; the examples use pyodbc, which most frameworks expect today.
@@ -157,7 +157,7 @@ DATABASES = {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`Server=tcp:192.0.2.11,1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `ApplicationIntent=ReadOnly`.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`Server=tcp:192.0.2.11,1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `ApplicationIntent=ReadOnly`.
 
 ---
 

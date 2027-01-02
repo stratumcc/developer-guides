@@ -1,6 +1,6 @@
 # PostgreSQL: C# and .NET Npgsql, ASP.NET Core, EF Core and .NET Framework 4.8
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use Npgsql 8 or later and `Npgsql.EntityFrameworkCore.PostgreSQL` for EF Core on modern .NET; .NET Framework 4.8 stays on Npgsql 8.x (tier 4). `SslMode.VerifyCA` checks the chain against `RootCertificate` without the host name check.
@@ -16,7 +16,7 @@ const string CaFile = "/etc/myapp/certs/billing-pg-ca.crt";
 
 var connectionString = new NpgsqlConnectionStringBuilder
 {
-    Host = "192.0.2.50", // HA endpoint
+    Host = "192.0.2.50", // Stratum HA
     Port = 5432,
     Database = "billing",
     Username = "billing_app",
@@ -105,7 +105,7 @@ public static class Db
 }
 ```
 
-Create the data source once per application. Npgsql drops a broken connection from its pool, and the HA endpoint closes every session to a node that stops being the primary, so the next attempt reaches the new primary. The helper uses only C# 7.3 syntax and APIs that Npgsql 8 offers on .NET Framework, so the same file also builds there.
+Create the data source once per application. Npgsql drops a broken connection from its pool, and Stratum HA closes every session to a node that stops being the primary, so the next attempt reaches the new primary. The helper uses only C# 7.3 syntax and APIs that Npgsql 8 offers on .NET Framework, so the same file also builds there.
 
 ### 3. Framework: ASP.NET Core + EF Core (appsettings.json + Program.cs)
 
@@ -239,7 +239,7 @@ Call `await BillingDb.RecordPaymentAsync(...)` from an MVC or Web API action. Se
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, Npgsql takes several hosts and picks the primary: `Host=192.0.2.11,192.0.2.12,192.0.2.13;Target Session Attributes=read-write;SSL Mode=VerifyFull`.
+> Without Stratum HA, Npgsql takes several hosts and picks the primary: `Host=192.0.2.11,192.0.2.12,192.0.2.13;Target Session Attributes=read-write;SSL Mode=VerifyFull`.
 
 ---
 

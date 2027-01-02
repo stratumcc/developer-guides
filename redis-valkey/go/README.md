@@ -1,6 +1,6 @@
 # Redis and Valkey: Go go-redis v9 and Gin
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use github.com/redis/go-redis/v9. It retries network errors and `READONLY` or `LOADING` replies up to `MaxRetries` times (default 3) within one call, on a new connection each time.
@@ -26,7 +26,7 @@ import (
 )
 
 const (
-    addr   = "192.0.2.50:6379" // HA endpoint: always the current master
+    addr   = "192.0.2.50:6379" // Stratum HA: always the current master
     caFile = "/etc/myapp/certs/session-cache-ca.crt"
 )
 
@@ -224,7 +224,7 @@ func main() {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, `redis.NewFailoverClient` with `MasterName: "stratum"`, the three Sentinel addresses (port 26379), `SentinelPassword` and `TLSConfig: &tls.Config{RootCAs: roots}` asks the Sentinels for the master, with the host name check on.
+> Without Stratum HA, `redis.NewFailoverClient` with `MasterName: "stratum"`, the three Sentinel addresses (port 26379), `SentinelPassword` and `TLSConfig: &tls.Config{RootCAs: roots}` asks the Sentinels for the master, with the host name check on.
 
 ---
 

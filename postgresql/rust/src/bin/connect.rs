@@ -20,7 +20,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let mut config = Config::new();
     config
-        .host("192.0.2.50") // HA endpoint
+        .host("192.0.2.50") // Stratum HA
         .port(5432)
         .dbname("billing")
         .user("billing_app")

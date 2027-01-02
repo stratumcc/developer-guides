@@ -1,6 +1,6 @@
 # Redis and Valkey: Ruby redis gem and Rails
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 The redis gem 5 or later runs on redis-client, which passes `ssl_params` to Ruby's `OpenSSL::SSL::SSLContext`; `verify_hostname: false` turns off only the host name check.
@@ -12,7 +12,7 @@ The redis gem 5 or later runs on redis-client, which passes `ssl_params` to Ruby
 ```ruby
 require "redis"
 
-HOST = "192.0.2.50" # HA endpoint: always the current master
+HOST = "192.0.2.50" # Stratum HA: always the current master
 PORT = 6379
 CA_FILE = "/etc/myapp/certs/session-cache-ca.crt"
 
@@ -89,7 +89,7 @@ end
 
 ```ruby
 config.cache_store = :redis_cache_store, {
-  url: "rediss://192.0.2.50:6379/1", # HA endpoint, TLS
+  url: "rediss://192.0.2.50:6379/1", # Stratum HA, TLS
   password: ENV.fetch("REDIS_PASSWORD"),
   ssl_params: {
     ca_file: "/etc/myapp/certs/session-cache-ca.crt",
@@ -118,7 +118,7 @@ Rails hands these options to `Redis.new`.
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, `Redis.new(name: "stratum", sentinels: [...], role: :master, sentinel_password: ...)` with the three Sentinels (port 26379), `ssl: true` and the CA file asks the Sentinels for the master, with the host name check on. Rails takes the same keys in `redis_cache_store`.
+> Without Stratum HA, `Redis.new(name: "stratum", sentinels: [...], role: :master, sentinel_password: ...)` with the three Sentinels (port 26379), `ssl: true` and the CA file asks the Sentinels for the master, with the host name check on. Rails takes the same keys in `redis_cache_store`.
 
 ---
 

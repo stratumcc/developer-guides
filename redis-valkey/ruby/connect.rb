@@ -1,6 +1,6 @@
 require "redis"
 
-HOST = "192.0.2.50" # HA endpoint: always the current master
+HOST = "192.0.2.50" # Stratum HA: always the current master
 PORT = 6379
 CA_FILE = "/etc/myapp/certs/session-cache-ca.crt"
 

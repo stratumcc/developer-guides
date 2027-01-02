@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: C# C# and .NET MySqlConnector, ASP.NET Core, EF Core (Pomelo), .NET Framework 4.8
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 MySqlConnector 2.x (MIT licensed ADO.NET driver) reads a PEM CA file and has a true `VerifyCA` mode. Pomelo.EntityFrameworkCore.MySql builds on it; pick the Pomelo version that matches your EF Core major version. The examples use .NET 8 or later.
@@ -263,7 +263,7 @@ An MVC or Web API controller calls `OrdersDb.PlaceOrder(...)`. Teams that must s
 > [!NOTE]
 > **Other ways to connect**
 >
-> MySqlConnector also takes a list of node addresses (`Server=192.0.2.11,192.0.2.12,192.0.2.13;LoadBalance=FailOver`) and, with `SslMode=VerifyFull`, tries them in order. This works and is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint.
+> MySqlConnector also takes a list of node addresses (`Server=192.0.2.11,192.0.2.12,192.0.2.13;LoadBalance=FailOver`) and, with `SslMode=VerifyFull`, tries them in order. This works and is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA.
 
 ---
 

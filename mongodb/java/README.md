@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: Java MongoDB Java sync driver and Spring Boot
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use `org.mongodb:mongodb-driver-sync` 5.x. The Java driver does not read `tlsCAFile`: it trusts the JVM trust store, so give it the cluster CA through an `SSLContext` (shown here) or a trust store created with `keytool -importcert`.
@@ -28,7 +28,7 @@ import javax.net.ssl.TrustManagerFactory;
 import org.bson.Document;
 
 public final class Connect {
-    // HA endpoint: the proxies route every connection to the primary.
+    // Stratum HA: the proxies route every connection to the primary.
     static final String URI = "mongodb://192.0.2.50:27017/"
         + "?directConnection=true&w=majority";
     static final String CA_FILE = "/etc/myapp/certs/catalog-mongo-ca.crt";
@@ -225,7 +225,7 @@ This is Spring Boot 4. On Spring Boot 3.x the same keys sit under `spring.data.m
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, the driver finds the primary itself from the member list: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/?replicaSet=catalog-mongo`, with the host name check left on (in Spring Boot: `additional-hosts` and `replica-set-name`). This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, the driver finds the primary itself from the member list: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/?replicaSet=catalog-mongo`, with the host name check left on (in Spring Boot: `additional-hosts` and `replica-set-name`). This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

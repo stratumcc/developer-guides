@@ -27,7 +27,7 @@ public static class RedisConnection
             SyncTimeout = 3000,
             AbortOnConnectFail = false, // so Lazy never caches a failure
         };
-        options.EndPoints.Add(settings["Redis:Host"], 6379); // HA endpoint
+        options.EndPoints.Add(settings["Redis:Host"], 6379); // Stratum HA
         var ca = new X509Certificate2(settings["Redis:CaFile"]);
         options.CertificateValidation +=
             (sender, cert, chain, errors) => IsFromClusterCa(cert, errors, ca);

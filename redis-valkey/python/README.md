@@ -1,6 +1,6 @@
 # Redis and Valkey: Python redis-py and Django
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use redis-py 6 or later (host name checking is on by default, and `ssl_check_hostname=False` turns only that check off). Django 4.0 or later has a built-in Redis cache.
@@ -15,7 +15,7 @@ import sys
 
 import redis
 
-HOST = "192.0.2.50"  # HA endpoint: always the current master
+HOST = "192.0.2.50"  # Stratum HA: always the current master
 PORT = 6379
 CA_FILE = "/etc/myapp/certs/session-cache-ca.crt"
 
@@ -111,7 +111,7 @@ import os
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": "rediss://192.0.2.50:6379/0",  # HA endpoint, TLS
+        "LOCATION": "rediss://192.0.2.50:6379/0",  # Stratum HA, TLS
         "OPTIONS": {
             "password": os.environ["REDIS_PASSWORD"],
             "ssl_ca_certs": "/etc/myapp/certs/session-cache-ca.crt",
@@ -139,7 +139,7 @@ def visits(request):
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, `redis.sentinel.Sentinel` asks the three Sentinels (port 26379) for the master: `Sentinel(sentinels, sentinel_kwargs=settings, **settings).master_for("stratum")`, with the TLS settings of tier 1 and the host name check left on. For Django, django-redis provides a `SentinelClient`.
+> Without Stratum HA, `redis.sentinel.Sentinel` asks the three Sentinels (port 26379) for the master: `Sentinel(sentinels, sentinel_kwargs=settings, **settings).master_for("stratum")`, with the TLS settings of tier 1 and the host name check left on. For Django, django-redis provides a `SentinelClient`.
 
 ---
 

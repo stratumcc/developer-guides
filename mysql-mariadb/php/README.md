@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: PHP mysqli, PDO MySQL and Laravel
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Both mysqli and PDO use mysqlnd, which always checks the certificate chain and the host name together. This full check through the HA address needs Stratum CC 1.9.234 or later, where every node certificate also names the HA address. On older versions, connect to the node addresses as the box at the end of this section shows.

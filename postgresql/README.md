@@ -22,7 +22,7 @@ Sample code to connect applications to a PostgreSQL cluster that Stratum CC runs
 
 1. **Trust the cluster CA.** Copy the cluster's CA certificate from any database server over SSH, or download it in the Stratum CC console under Settings > Connection. Give it to your driver; only real nodes of your cluster pass the check.
 2. **Use an application user** with only the rights the application needs. Keep its password in a secret store or an environment variable, never in the code.
-3. **Connect to the HA endpoint**, the one virtual IP of the cluster. Other ways to connect are noted at the end of each language.
+3. **Connect to Stratum HA**, the one virtual IP of the cluster. Other ways to connect are noted at the end of each language.
 4. **Retry the whole transaction** after a broken connection, with backoff, and protect business writes with an idempotency key.
 
 > Never lose the data: it is the main principle of Stratum CC.

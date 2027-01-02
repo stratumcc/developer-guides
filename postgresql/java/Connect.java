@@ -8,7 +8,7 @@ import java.util.Properties;
 
 public final class Connect {
   static final String CA_FILE = "/etc/myapp/certs/billing-pg-ca.crt";
-  // HA endpoint: the certificate names the node, so check the chain only.
+  // Stratum HA: the certificate names the node, so check the chain only.
   static final String URL = "jdbc:postgresql://192.0.2.50:5432/billing"
       + "?sslmode=verify-ca&sslrootcert=" + CA_FILE
       + "&connectTimeout=5";

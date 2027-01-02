@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-const MONGO_URI = 'mongodb://192.0.2.50:27017/'; // HA endpoint
+const MONGO_URI = 'mongodb://192.0.2.50:27017/'; // Stratum HA
 const CA_FILE = '/etc/myapp/certs/catalog-mongo-ca.crt';
 
 function mongoOptions(): array

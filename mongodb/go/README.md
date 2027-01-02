@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: Go mongo-go-driver v2 and Gin
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use `go.mongodb.org/mongo-driver/v2`. In v2, `mongo.Connect` takes only options (no context). The URI has no `tlsAllowInvalidHostnames` option, so `haTLS` builds a `tls.Config` that checks the chain against the CA and skips only the name (the `VerifyConnection` pattern of the `crypto/tls` documentation). The three files below belong to one `main` package.
@@ -29,7 +29,7 @@ import (
 
 const (
     caFile   = "/etc/myapp/certs/catalog-mongo-ca.crt"
-    mongoURI = "mongodb://192.0.2.50:27017/" + // HA endpoint
+    mongoURI = "mongodb://192.0.2.50:27017/" + // Stratum HA
         "?directConnection=true&w=majority&retryWrites=true"
 )
 
@@ -246,7 +246,7 @@ In the web service, `main` calls `newPooledClient()` once and then `routes(clien
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, use the member list with `tls=true&tlsCAFile=...` in the URI and no custom `tls.Config`: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/?replicaSet=catalog-mongo`. The driver then finds the primary, follows elections and checks host names itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, use the member list with `tls=true&tlsCAFile=...` in the URI and no custom `tls.Config`: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/?replicaSet=catalog-mongo`. The driver then finds the primary, follows elections and checks host names itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

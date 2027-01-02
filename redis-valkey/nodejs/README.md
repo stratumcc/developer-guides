@@ -1,6 +1,6 @@
 # Redis and Valkey: JavaScript ioredis, node-redis and Express
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 ioredis 5 or later and node-redis 5 or later pass the `tls` options to Node's `tls.connect()`. connect-redis 9 or later accepts only node-redis clients.
@@ -13,7 +13,7 @@ ioredis 5 or later and node-redis 5 or later pass the `tls` options to Node's `t
 import { readFileSync } from 'node:fs';
 import { Redis } from 'ioredis';
 
-const HOST = '192.0.2.50'; // HA endpoint: always the current master
+const HOST = '192.0.2.50'; // Stratum HA: always the current master
 const PORT = 6379;
 const CA_FILE = '/etc/myapp/certs/session-cache-ca.crt';
 
@@ -61,7 +61,7 @@ const TRANSIENT = ['READONLY', 'LOADING', 'MASTERDOWN'];
 export const client = createClient({
   password: process.env.REDIS_PASSWORD,
   socket: {
-    host: '192.0.2.50', // HA endpoint
+    host: '192.0.2.50', // Stratum HA
     port: 6379,
     tls: true,
     ca: readFileSync(CA_FILE),
@@ -141,7 +141,7 @@ app.listen(8080);
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, ioredis takes `sentinels` and `name: 'stratum'` with `sentinelTLS` and `enableTLSForSentinelMode: true`, and node-redis has `createSentinel()`. Both ask the Sentinels for the master and keep the host name check on.
+> Without Stratum HA, ioredis takes `sentinels` and `name: 'stratum'` with `sentinelTLS` and `enableTLSForSentinelMode: true`, and node-redis has `createSentinel()`. Both ask the Sentinels for the master and keep the host name check on.
 
 ---
 

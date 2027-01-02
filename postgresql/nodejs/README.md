@@ -1,6 +1,6 @@
 # PostgreSQL: JavaScript node-postgres (pg), Express and Prisma
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use `pg` 8.11 or later. The examples connect to the HA address and verify the chain against the cluster CA.
@@ -161,7 +161,7 @@ With the pg adapter, TLS comes from the `ssl` object above. The code is for Pris
 > [!NOTE]
 > **Other ways to connect**
 >
-> node-postgres connects to one host and cannot pick the primary from a list. Without an HA endpoint, the `postgres` package (postgres.js) accepts several hosts with `target_session_attrs: 'read-write'`.
+> node-postgres connects to one host and cannot pick the primary from a list. Without Stratum HA, the `postgres` package (postgres.js) accepts several hosts with `target_session_attrs: 'read-write'`.
 
 ---
 

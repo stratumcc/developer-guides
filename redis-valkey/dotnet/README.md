@@ -1,6 +1,6 @@
 # Redis and Valkey: C# C# and .NET StackExchange.Redis, ASP.NET Core, .NET Framework 4.8
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use StackExchange.Redis 2.6 or later on .NET 8 or later. `TrustIssuer` checks the host name too, so the HA address needs a `CertificateValidation` callback that checks the chain against the cluster CA and accepts only a name mismatch. One small class holds it for every tier.
@@ -50,7 +50,7 @@ const string CaFile = "/etc/myapp/certs/session-cache-ca.crt";
 
 var options = new ConfigurationOptions
 {
-    EndPoints = { { "192.0.2.50", 6379 } }, // HA endpoint
+    EndPoints = { { "192.0.2.50", 6379 } }, // Stratum HA
     Password = Environment.GetEnvironmentVariable("REDIS_PASSWORD"),
     Ssl = true,
     ConnectTimeout = 3000,
@@ -230,7 +230,7 @@ public static class RedisConnection
             SyncTimeout = 3000,
             AbortOnConnectFail = false, // so Lazy never caches a failure
         };
-        options.EndPoints.Add(settings["Redis:Host"], 6379); // HA endpoint
+        options.EndPoints.Add(settings["Redis:Host"], 6379); // Stratum HA
         var ca = new X509Certificate2(settings["Redis:CaFile"]);
         options.CertificateValidation +=
             (sender, cert, chain, errors) => IsFromClusterCa(cert, errors, ca);
@@ -283,7 +283,7 @@ On .NET Framework, do not set `ServicePointManager.ServerCertificateValidationCa
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, list the three Sentinels (port 26379) in `EndPoints` and set `ServiceName = "stratum"`: the multiplexer asks them for the master, and `TrustIssuer(caFile)` with the host name check on is enough there.
+> Without Stratum HA, list the three Sentinels (port 26379) in `EndPoints` and set `ServiceName = "stratum"`: the multiplexer asks them for the master, and `TrustIssuer(caFile)` with the host name check on is enough there.
 
 ---
 

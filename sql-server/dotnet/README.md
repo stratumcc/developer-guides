@@ -1,6 +1,6 @@
 # Microsoft SQL Server: C# C# and .NET Microsoft.Data.SqlClient, EF Core and Entity Framework 6
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Microsoft.Data.SqlClient 6.1 or later, with EF Core 8 or later and `Microsoft.EntityFrameworkCore.SqlServer`. On .NET 8 and 9 use 6.1 or 7.x (the 8.x packages target only .NET 10 and .NET Framework). EF Core 8 and 9 bring SqlClient 5.1, which checks the certificates of Stratum CC 1.9.234 and later but not those of older releases, so add `Microsoft.Data.SqlClient` 6.1 or later to the project as well. Tier 4 covers the classic .NET Framework 4.8. Do not use the old `System.Data.SqlClient`: it has no `Encrypt=Strict`.
@@ -250,7 +250,7 @@ The retrying strategy repeats each query and each `SaveChanges()` after a transi
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`tcp:192.0.2.11,1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `ApplicationIntent = ApplicationIntent.ReadOnly`.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`tcp:192.0.2.11,1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `ApplicationIntent = ApplicationIntent.ReadOnly`.
 
 ---
 

@@ -11,7 +11,7 @@
 using namespace sw::redis;
 using namespace std::chrono_literals;
 
-constexpr const char *HOST = "192.0.2.50"; // HA endpoint
+constexpr const char *HOST = "192.0.2.50"; // Stratum HA
 constexpr int PORT = 6379;
 constexpr const char *CA_FILE = "/etc/myapp/certs/session-cache-ca.crt";
 constexpr int MAX_ATTEMPTS = 5;

@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: Python PyMySQL, mysqlclient, SQLAlchemy and Django
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 PyMySQL 1.1 (pure Python) supports a CA-only check through `ssl_verify_cert` without `ssl_verify_identity`. mysqlclient 2.2, which Django uses, takes `ssl_mode`; see the note in tier 3 about the client library it is built against.
@@ -152,7 +152,7 @@ mysqlclient built against MariaDB Connector/C (common on Debian and Ubuntu) has 
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to one node address works and is supported, with `ssl_verify_identity=True` (PyMySQL) or `ssl_mode="VERIFY_IDENTITY"` (mysqlclient), but neither driver moves to another node by itself. It is not the default in this guide; consider it only when the cluster has no HA endpoint, and then let the application pick a node that accepts writes.
+> Connecting to one node address works and is supported, with `ssl_verify_identity=True` (PyMySQL) or `ssl_mode="VERIFY_IDENTITY"` (mysqlclient), but neither driver moves to another node by itself. It is not the default in this guide; consider it only when the cluster has no Stratum HA, and then let the application pick a node that accepts writes.
 
 ---
 

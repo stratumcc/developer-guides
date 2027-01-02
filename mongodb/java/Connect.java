@@ -16,7 +16,7 @@ import javax.net.ssl.TrustManagerFactory;
 import org.bson.Document;
 
 public final class Connect {
-    // HA endpoint: the proxies route every connection to the primary.
+    // Stratum HA: the proxies route every connection to the primary.
     static final String URI = "mongodb://192.0.2.50:27017/"
         + "?directConnection=true&w=majority";
     static final String CA_FILE = "/etc/myapp/certs/catalog-mongo-ca.crt";

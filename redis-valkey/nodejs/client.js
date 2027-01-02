@@ -9,7 +9,7 @@ const TRANSIENT = ['READONLY', 'LOADING', 'MASTERDOWN'];
 export const client = createClient({
   password: process.env.REDIS_PASSWORD,
   socket: {
-    host: '192.0.2.50', // HA endpoint
+    host: '192.0.2.50', // Stratum HA
     port: 6379,
     tls: true,
     ca: readFileSync(CA_FILE),

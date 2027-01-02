@@ -17,7 +17,7 @@ import (
 
 const (
     caFile   = "/etc/myapp/certs/catalog-mongo-ca.crt"
-    mongoURI = "mongodb://192.0.2.50:27017/" + // HA endpoint
+    mongoURI = "mongodb://192.0.2.50:27017/" + // Stratum HA
         "?directConnection=true&w=majority&retryWrites=true"
 )
 

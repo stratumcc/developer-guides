@@ -2,7 +2,7 @@
 
 $redis = fn (int $database) => [
     'scheme' => 'tls',
-    'host' => env('REDIS_HOST', '192.0.2.50'), // HA endpoint
+    'host' => env('REDIS_HOST', '192.0.2.50'), // Stratum HA
     'port' => env('REDIS_PORT', 6379),
     'password' => env('REDIS_PASSWORD'),
     'database' => $database,

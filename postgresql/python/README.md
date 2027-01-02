@@ -1,6 +1,6 @@
 # PostgreSQL: Python psycopg 3, SQLAlchemy and Django
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use psycopg 3 (`psycopg[binary]`). psycopg passes the connection string to libpq, so every libpq keyword works.
@@ -17,7 +17,7 @@ import psycopg
 
 CA_FILE = "/etc/myapp/certs/billing-pg-ca.crt"
 CONNINFO = (
-    "host=192.0.2.50 port=5432 "  # HA endpoint
+    "host=192.0.2.50 port=5432 "  # Stratum HA
     "dbname=billing user=billing_app "
     f"sslmode=verify-ca sslrootcert={CA_FILE} "
     "connect_timeout=5"
@@ -174,7 +174,7 @@ Django passes `HOST` and `OPTIONS` to libpq unchanged; `CONN_HEALTH_CHECKS` need
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, libpq picks the primary from a list of nodes: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`. The same keys work in SQLAlchemy `connect_args` and Django `OPTIONS`.
+> Without Stratum HA, libpq picks the primary from a list of nodes: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`. The same keys work in SQLAlchemy `connect_args` and Django `OPTIONS`.
 
 ---
 

@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: PHP mongodb extension, mongodb/mongodb library and Laravel
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Install the `mongodb` extension 2.x (PECL) and the `mongodb/mongodb` library 2.x with Composer; both need PHP 8.1 or later. Credentials go in the options array, so the password needs no URL encoding. The settings live in one file that both examples load.
@@ -14,7 +14,7 @@ Install the `mongodb` extension 2.x (PECL) and the `mongodb/mongodb` library 2.x
 
 declare(strict_types=1);
 
-const MONGO_URI = 'mongodb://192.0.2.50:27017/'; // HA endpoint
+const MONGO_URI = 'mongodb://192.0.2.50:27017/'; // Stratum HA
 const CA_FILE = '/etc/myapp/certs/catalog-mongo-ca.crt';
 
 function mongoOptions(): array
@@ -197,7 +197,7 @@ The `options` array is passed to the MongoDB client as URI options; `driver_opti
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, list the members and name the replica set: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/` with `'replicaSet' => 'catalog-mongo'`, and drop `directConnection` and `tlsAllowInvalidHostnames`. The driver then finds the primary and follows elections itself, with the full host name check. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, list the members and name the replica set: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/` with `'replicaSet' => 'catalog-mongo'`, and drop `directConnection` and `tlsAllowInvalidHostnames`. The driver then finds the primary and follows elections itself, with the full host name check. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

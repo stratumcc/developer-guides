@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: Rust mongodb crate and Axum
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use the `mongodb` crate 3.x with Tokio. `allow_invalid_hostnames`, which the HA address needs, exists only with the `openssl-tls` feature (the default TLS backend is rustls), so turn that feature on.
@@ -25,7 +25,7 @@ use mongodb::{
     Client,
 };
 
-// HA endpoint: the proxies route every connection to the primary.
+// Stratum HA: the proxies route every connection to the primary.
 const URI: &str =
     "mongodb://192.0.2.50:27017/?directConnection=true&w=majority";
 const CA_FILE: &str = "/etc/myapp/certs/catalog-mongo-ca.crt";
@@ -208,7 +208,7 @@ In the web service this `main.rs` takes the place of the one in tier 1; add `axu
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, parse the member list instead: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/?replicaSet=catalog-mongo`, and drop `allow_invalid_hostnames` (the default rustls backend is then enough). The driver finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, parse the member list instead: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/?replicaSet=catalog-mongo`, and drop `allow_invalid_hostnames` (the default rustls backend is then enough). The driver finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

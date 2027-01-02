@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: C++ MySQL Connector/C++ (classic protocol API)
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 The example uses MySQL Connector/C++ 8.0.29 or later (9.x current) with its JDBC-style API on the classic protocol, port 3306. It works with both servers. The X DevAPI of the same library needs the X Protocol port, which the HA address does not serve.
@@ -125,7 +125,7 @@ template <typename Work> auto withRetry(Work work) {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to one node address works and is supported, with `sql::SSL_MODE_VERIFY_IDENTITY` for full verification. The connector does not move to another node by itself, so it is not the default in this guide; consider it only when the cluster has no HA endpoint.
+> Connecting to one node address works and is supported, with `sql::SSL_MODE_VERIFY_IDENTITY` for full verification. The connector does not move to another node by itself, so it is not the default in this guide; consider it only when the cluster has no Stratum HA.
 
 ---
 

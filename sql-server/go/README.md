@@ -1,6 +1,6 @@
 # Microsoft SQL Server: Go go-mssqldb, database/sql and GORM
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 `github.com/microsoft/go-mssqldb` (the maintained fork) with `database/sql`, and `gorm.io/driver/sqlserver`, which uses the same driver. The `certificate` parameter takes the CA file path and accepts only names ending in `.pem` or `.der`, so copy or link the CA as `erp-sqlserver-ca.pem` (the content stays the same). All files belong to one `main` package.
@@ -236,7 +236,7 @@ This `main.go` replaces the one from tier 1 and reuses `dsn()` and `configurePoo
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`192.0.2.11:1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `ApplicationIntent=ReadOnly`.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`192.0.2.11:1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `ApplicationIntent=ReadOnly`.
 
 ---
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-const HOST = '192.0.2.50'; // HA endpoint
+const HOST = '192.0.2.50'; // Stratum HA
 const CA_FILE = '/etc/myapp/certs/billing-pg-ca.crt';
 
 // A libpq value with spaces or quotes in it must be quoted.

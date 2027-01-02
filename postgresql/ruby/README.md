@@ -1,6 +1,6 @@
 # PostgreSQL: Ruby pg gem and Rails
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 The `pg` gem (1.5 or later) uses libpq, and Rails passes every libpq keyword in `database.yml` through to it.
@@ -15,7 +15,7 @@ require "pg"
 CA_FILE = "/etc/myapp/certs/billing-pg-ca.crt"
 
 PARAMS = {
-  host: "192.0.2.50", # HA endpoint
+  host: "192.0.2.50", # Stratum HA
   port: 5432,
   dbname: "billing",
   user: "billing_app",
@@ -125,7 +125,7 @@ Rails reconnects and retries only safe, idempotent queries on its own (`connecti
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, the pg gem and Rails take the libpq node list: `host: 192.0.2.11,192.0.2.12,192.0.2.13` with `target_session_attrs: read-write` and `sslmode: verify-full`.
+> Without Stratum HA, the pg gem and Rails take the libpq node list: `host: 192.0.2.11,192.0.2.12,192.0.2.13` with `target_session_attrs: read-write` and `sslmode: verify-full`.
 
 ---
 

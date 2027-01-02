@@ -1,6 +1,6 @@
 require 'mongo'
 
-HOSTS = ['192.0.2.50:27017'].freeze # HA endpoint
+HOSTS = ['192.0.2.50:27017'].freeze # Stratum HA
 CA_FILE = '/etc/myapp/certs/catalog-mongo-ca.crt'.freeze
 
 def connect(**extra)

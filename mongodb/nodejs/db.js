@@ -1,6 +1,6 @@
 const { MongoClient } = require('mongodb');
 
-const URI = 'mongodb://192.0.2.50:27017/'; // HA endpoint
+const URI = 'mongodb://192.0.2.50:27017/'; // Stratum HA
 const CA_FILE = '/etc/myapp/certs/catalog-mongo-ca.crt';
 
 const OPTIONS = {

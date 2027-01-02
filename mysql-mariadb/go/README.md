@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: Go go-sql-driver/mysql, database/sql and GORM
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 go-sql-driver/mysql 1.8 or later with Go 1.21 or later. The driver has no CA-only mode, so the example registers a `tls.Config` that verifies the chain in `VerifyConnection` and skips only the host name check. The three files belong to one package.
@@ -227,7 +227,7 @@ func serveAPI(db *sql.DB) error {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to one node address works and is supported: set `RootCAs: roots, ServerName: "192.0.2.11"` in the `tls.Config` and drop `InsecureSkipVerify` and `VerifyConnection` for full verification. The driver does not move to another node by itself, so it is not the default in this guide; consider it only when the cluster has no HA endpoint.
+> Connecting to one node address works and is supported: set `RootCAs: roots, ServerName: "192.0.2.11"` in the `tls.Config` and drop `InsecureSkipVerify` and `VerifyConnection` for full verification. The driver does not move to another node by itself, so it is not the default in this guide; consider it only when the cluster has no Stratum HA.
 
 ---
 

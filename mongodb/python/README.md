@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: Python PyMongo and Django
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use PyMongo 4.x. For asyncio code (FastAPI, for example) its `AsyncMongoClient` takes the same arguments and replaces Motor, which is deprecated. Passing `username` and `password` as arguments avoids URL-encoding; if you build a URI instead, encode the password with `urllib.parse.quote_plus`.
@@ -16,7 +16,7 @@ import sys
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
-HOST = "192.0.2.50"  # HA endpoint: the proxies route to the primary
+HOST = "192.0.2.50"  # Stratum HA: the proxies route to the primary
 CA_FILE = "/etc/myapp/certs/catalog-mongo-ca.crt"
 
 
@@ -140,7 +140,7 @@ DEFAULT_AUTO_FIELD = "django_mongodb_backend.fields.ObjectIdAutoField"
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, pass the member list and the set name, and leave the host name check on: `MongoClient(["192.0.2.11", "192.0.2.12", "192.0.2.13"], replicaSet="catalog-mongo", ...)`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, pass the member list and the set name, and leave the host name check on: `MongoClient(["192.0.2.11", "192.0.2.12", "192.0.2.13"], replicaSet="catalog-mongo", ...)`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

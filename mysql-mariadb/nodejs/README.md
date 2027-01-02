@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: JavaScript Node.js mysql2, Express and Sequelize
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 mysql2 3.x works with both servers. With `rejectUnauthorized: true` it verifies the chain; it checks the host name only when `verifyIdentity: true` is set and the host is a DNS name, never for an IP address.
@@ -167,7 +167,7 @@ export const sequelize = new Sequelize(
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to one node address works and is supported, but mysql2 does not move to another node by itself, and it checks the host name only for DNS names. It is not the default in this guide; consider it only when the cluster has no HA endpoint, and then let the application pick a node that accepts writes.
+> Connecting to one node address works and is supported, but mysql2 does not move to another node by itself, and it checks the host name only for DNS names. It is not the default in this guide; consider it only when the cluster has no Stratum HA, and then let the application pick a node that accepts writes.
 
 ---
 

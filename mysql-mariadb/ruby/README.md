@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: Ruby mysql2, Trilogy and Rails
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 mysql2 0.5 links the system client library. With MariaDB Connector/C 3.3 it supports `:verify_ca` but not `:verify_identity`. The mysql2 README now names these options `tls_mode` / `tls_ca`; the `ssl_mode` / `sslca` names stay as aliases. Trilogy (Rails 7.1 and later) has its own TLS code and supports `verify_ca`.
@@ -97,7 +97,7 @@ Rails reconnects and retries idempotent reads after a lost connection on its own
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to one node address works and is supported, with `ssl_mode: :verify_identity` (mysql2 built against the MySQL client library, or Trilogy). Neither adapter moves to another node by itself, so it is not the default in this guide; consider it only when the cluster has no HA endpoint.
+> Connecting to one node address works and is supported, with `ssl_mode: :verify_identity` (mysql2 built against the MySQL client library, or Trilogy). Neither adapter moves to another node by itself, so it is not the default in this guide; consider it only when the cluster has no Stratum HA.
 
 ---
 

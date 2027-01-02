@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: C++ mongocxx driver
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use mongocxx 4.x (C++17). TLS options go in the URI. The URI is the only place for the password, so it must be percent-encoded; mongocxx has no helper for that, so the example includes one.
@@ -26,7 +26,7 @@ Use mongocxx 4.x (C++17). TLS options go in the URI. The URI is the only place f
 using bsoncxx::builder::basic::kvp;
 using bsoncxx::builder::basic::make_document;
 
-const std::string kHost = "192.0.2.50:27017";  // HA endpoint
+const std::string kHost = "192.0.2.50:27017";  // Stratum HA
 const std::string kCaFile = "/etc/myapp/certs/catalog-mongo-ca.crt";
 
 std::string percent_encode(const std::string& s) {
@@ -150,7 +150,7 @@ The program creates the pool once, for example `mongocxx::pool pool{make_uri()};
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, put the member list in the URI with `replicaSet=catalog-mongo` in place of `directConnection=true`, and drop `tlsAllowInvalidHostnames`: `192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, put the member list in the URI with `replicaSet=catalog-mongo` in place of `directConnection=true`, and drop `tlsAllowInvalidHostnames`: `192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

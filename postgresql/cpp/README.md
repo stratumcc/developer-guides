@@ -1,6 +1,6 @@
 # PostgreSQL: C++ libpqxx
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 libpqxx is the C++ client for PostgreSQL and uses libpq underneath, so the libpq connection string works unchanged. The examples need libpqxx 7.10 or later for `pqxx::params`: 7.10 builds with C++17, libpqxx 8 needs C++20.
@@ -133,7 +133,7 @@ A `pqxx::in_doubt_error` on commit means the outcome is unknown; the idempotency
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, the libpq node list works unchanged in libpqxx: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`.
+> Without Stratum HA, the libpq node list works unchanged in libpqxx: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`.
 
 ---
 

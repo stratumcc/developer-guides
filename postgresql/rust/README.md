@@ -1,6 +1,6 @@
 # PostgreSQL: Rust tokio-postgres, sqlx and Axum
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 TLS for tokio-postgres comes from `postgres-openssl`, which checks the chain against the cluster CA; the example turns off only the host name check. sqlx (0.8 or later) does the same with `PgSslMode::VerifyCa`.
@@ -32,7 +32,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let mut config = Config::new();
     config
-        .host("192.0.2.50") // HA endpoint
+        .host("192.0.2.50") // Stratum HA
         .port(5432)
         .dbname("billing")
         .user("billing_app")
@@ -79,7 +79,7 @@ const MAX_ATTEMPTS: u32 = 5;
 
 pub async fn connect() -> Result<PgPool, Box<dyn Error + Send + Sync>> {
     let password = std::env::var("DB_PASSWORD")?;
-    // HA endpoint: the certificate names the node, so check the chain.
+    // Stratum HA: the certificate names the node, so check the chain.
     let options = PgConnectOptions::new()
         .host("192.0.2.50")
         .port(5432)
@@ -183,7 +183,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, tokio-postgres takes several `.host()` calls with `.target_session_attrs(TargetSessionAttrs::ReadWrite)` and keeps the primary; leave the host name check on there. sqlx takes one host only.
+> Without Stratum HA, tokio-postgres takes several `.host()` calls with `.target_session_attrs(TargetSessionAttrs::ReadWrite)` and keeps the primary; leave the host name check on there. sqlx takes one host only.
 
 ---
 

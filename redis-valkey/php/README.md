@@ -1,6 +1,6 @@
 # Redis and Valkey: PHP phpredis, Predis and Laravel
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use the phpredis extension 6.0 or later or Predis 2.x or 3.x. Both take the TLS options of PHP streams (`cafile`, `verify_peer_name`).
@@ -14,7 +14,7 @@ Use the phpredis extension 6.0 or later or Predis 2.x or 3.x. Both take the TLS 
 
 declare(strict_types=1);
 
-const HOST = '192.0.2.50'; // HA endpoint: always the current master
+const HOST = '192.0.2.50'; // Stratum HA: always the current master
 const PORT = 6379;
 const CA_FILE = '/etc/myapp/certs/session-cache-ca.crt';
 
@@ -70,7 +70,7 @@ function connect(): Client
 {
     return new Client([
         'scheme' => 'tls',
-        'host' => '192.0.2.50', // HA endpoint
+        'host' => '192.0.2.50', // Stratum HA
         'port' => 6379,
         'password' => getenv('REDIS_PASSWORD'),
         'timeout' => 3,
@@ -137,7 +137,7 @@ QUEUE_CONNECTION=redis
 
 $redis = fn (int $database) => [
     'scheme' => 'tls',
-    'host' => env('REDIS_HOST', '192.0.2.50'), // HA endpoint
+    'host' => env('REDIS_HOST', '192.0.2.50'), // Stratum HA
     'port' => env('REDIS_PORT', 6379),
     'password' => env('REDIS_PASSWORD'),
     'database' => $database,
@@ -176,7 +176,7 @@ With phpredis in Laravel, keep the same keys and replace `'ssl'` with `'context'
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, Predis can ask the three Sentinels for the master: a list of Sentinel parameters (`'port' => 26379`, the same TLS and password keys) with `['replication' => 'sentinel', 'service' => 'stratum']`. phpredis offers `RedisSentinel::getMasterAddrByName()`. This is supported, but it is not the form this guide recommends.
+> Without Stratum HA, Predis can ask the three Sentinels for the master: a list of Sentinel parameters (`'port' => 26379`, the same TLS and password keys) with `['replication' => 'sentinel', 'service' => 'stratum']`. phpredis offers `RedisSentinel::getMasterAddrByName()`. This is supported, but it is not the form this guide recommends.
 
 ---
 

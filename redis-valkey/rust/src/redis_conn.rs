@@ -3,11 +3,11 @@ use redis::{
     RedisConnectionInfo, RedisResult, TlsCertificates,
 };
 
-const HOST: &str = "192.0.2.50"; // HA endpoint: always the current master
+const HOST: &str = "192.0.2.50"; // Stratum HA: always the current master
 const PORT: u16 = 6379;
 const CA_FILE: &str = "/etc/myapp/certs/session-cache-ca.crt";
 
-/// A client for the HA endpoint: TLS with the cluster CA, password.
+/// A client for Stratum HA: TLS with the cluster CA, password.
 pub fn connect() -> RedisResult<Client> {
     // redis-rs leaves the rustls crypto provider to the application.
     // Err only means that a provider is already installed.

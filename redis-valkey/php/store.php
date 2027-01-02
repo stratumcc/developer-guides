@@ -16,7 +16,7 @@ function connect(): Client
 {
     return new Client([
         'scheme' => 'tls',
-        'host' => '192.0.2.50', // HA endpoint
+        'host' => '192.0.2.50', // Stratum HA
         'port' => 6379,
         'password' => getenv('REDIS_PASSWORD'),
         'timeout' => 3,

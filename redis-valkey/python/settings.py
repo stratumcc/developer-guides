@@ -3,7 +3,7 @@ import os
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": "rediss://192.0.2.50:6379/0",  # HA endpoint, TLS
+        "LOCATION": "rediss://192.0.2.50:6379/0",  # Stratum HA, TLS
         "OPTIONS": {
             "password": os.environ["REDIS_PASSWORD"],
             "ssl_ca_certs": "/etc/myapp/certs/session-cache-ca.crt",

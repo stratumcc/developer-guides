@@ -1,6 +1,6 @@
 # PostgreSQL: PHP pgsql extension, PDO pgsql and Laravel
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Both PHP drivers hand the connection string to libpq, so every libpq keyword works. Use PHP 8.1 or later.
@@ -14,7 +14,7 @@ Both PHP drivers hand the connection string to libpq, so every libpq keyword wor
 
 declare(strict_types=1);
 
-const HOST = '192.0.2.50'; // HA endpoint
+const HOST = '192.0.2.50'; // Stratum HA
 const CA_FILE = '/etc/myapp/certs/billing-pg-ca.crt';
 
 // A libpq value with spaces or quotes in it must be quoted.
@@ -212,7 +212,7 @@ Laravel's `retry()` takes the list of waits in milliseconds and calls the last c
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, libpq can pick the primary from a list of nodes: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`. This works with ext-pgsql and PDO. Laravel has no `target_session_attrs` key, so there it has to come from the `PGTARGETSESSIONATTRS` environment variable of the PHP process; without it libpq keeps the first node that answers, which can be a replica.
+> Without Stratum HA, libpq can pick the primary from a list of nodes: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`. This works with ext-pgsql and PDO. Laravel has no `target_session_attrs` key, so there it has to come from the `PGTARGETSESSIONATTRS` environment variable of the PHP process; without it libpq keeps the first node that answers, which can be a replica.
 
 ---
 

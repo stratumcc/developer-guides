@@ -1,5 +1,5 @@
 config.cache_store = :redis_cache_store, {
-  url: "rediss://192.0.2.50:6379/1", # HA endpoint, TLS
+  url: "rediss://192.0.2.50:6379/1", # Stratum HA, TLS
   password: ENV.fetch("REDIS_PASSWORD"),
   ssl_params: {
     ca_file: "/etc/myapp/certs/session-cache-ca.crt",

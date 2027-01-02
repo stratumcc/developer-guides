@@ -4,7 +4,7 @@ const string CaFile = "/etc/myapp/certs/session-cache-ca.crt";
 
 var options = new ConfigurationOptions
 {
-    EndPoints = { { "192.0.2.50", 6379 } }, // HA endpoint
+    EndPoints = { { "192.0.2.50", 6379 } }, // Stratum HA
     Password = Environment.GetEnvironmentVariable("REDIS_PASSWORD"),
     Ssl = true,
     ConnectTimeout = 3000,

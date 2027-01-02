@@ -3,7 +3,7 @@ require "pg"
 CA_FILE = "/etc/myapp/certs/billing-pg-ca.crt"
 
 PARAMS = {
-  host: "192.0.2.50", # HA endpoint
+  host: "192.0.2.50", # Stratum HA
   port: 5432,
   dbname: "billing",
   user: "billing_app",

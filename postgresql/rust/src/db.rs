@@ -12,7 +12,7 @@ const MAX_ATTEMPTS: u32 = 5;
 
 pub async fn connect() -> Result<PgPool, Box<dyn Error + Send + Sync>> {
     let password = std::env::var("DB_PASSWORD")?;
-    // HA endpoint: the certificate names the node, so check the chain.
+    // Stratum HA: the certificate names the node, so check the chain.
     let options = PgConnectOptions::new()
         .host("192.0.2.50")
         .port(5432)

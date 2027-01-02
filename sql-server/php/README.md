@@ -1,6 +1,6 @@
 # Microsoft SQL Server: PHP sqlsrv, PDO_SQLSRV and Laravel
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Both extensions come from Microsoft's msphpsql package (5.12 or later) and run on top of ODBC Driver 18 for SQL Server, which provides `Encrypt=strict` and reads the CA from the OS trust store.
@@ -164,7 +164,7 @@ Laravel passes `encrypt`, `trust_server_certificate` and `login_timeout` to the 
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`tcp:192.0.2.11,1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `'ApplicationIntent' => 'ReadOnly'`.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`tcp:192.0.2.11,1433`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `'ApplicationIntent' => 'ReadOnly'`.
 
 ---
 

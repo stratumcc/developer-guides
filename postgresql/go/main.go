@@ -12,7 +12,7 @@ import (
 
 const caFile = "/etc/myapp/certs/billing-pg-ca.crt"
 
-// HA endpoint: verify-ca checks the chain, not the host name.
+// Stratum HA: verify-ca checks the chain, not the host name.
 const dsn = "host=192.0.2.50 port=5432 dbname=billing user=billing_app " +
     "sslmode=verify-ca sslrootcert=" + caFile + " connect_timeout=5"
 

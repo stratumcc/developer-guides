@@ -1,6 +1,6 @@
 # PostgreSQL: Go pgx v5, pgxpool, GORM and Gin
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use `github.com/jackc/pgx/v5` and Go 1.21 or later. pgx reads libpq-style connection strings, including `sslmode` and `sslrootcert`, without needing libpq itself. The three files below belong to one package.
@@ -24,7 +24,7 @@ import (
 
 const caFile = "/etc/myapp/certs/billing-pg-ca.crt"
 
-// HA endpoint: verify-ca checks the chain, not the host name.
+// Stratum HA: verify-ca checks the chain, not the host name.
 const dsn = "host=192.0.2.50 port=5432 dbname=billing user=billing_app " +
     "sslmode=verify-ca sslrootcert=" + caFile + " connect_timeout=5"
 
@@ -204,7 +204,7 @@ Start it from `main` with `newRouter(db).Run(":8080")`. GORM returns the pgx err
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, pgx tries comma-separated hosts in order and keeps the primary: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`.
+> Without Stratum HA, pgx tries comma-separated hosts in order and keeps the primary: `host=192.0.2.11,192.0.2.12,192.0.2.13 target_session_attrs=read-write sslmode=verify-full`.
 
 ---
 

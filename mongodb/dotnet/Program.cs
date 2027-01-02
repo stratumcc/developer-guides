@@ -1,7 +1,7 @@
 using MongoDB.Bson;
 using MongoDB.Driver;
 
-const string Host = "192.0.2.50:27017"; // HA endpoint
+const string Host = "192.0.2.50:27017"; // Stratum HA
 const string CaFile = "/etc/myapp/certs/catalog-mongo-ca.crt";
 
 var password = Environment.GetEnvironmentVariable("DB_PASSWORD")

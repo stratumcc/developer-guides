@@ -1,6 +1,6 @@
 # Microsoft SQL Server: Rust tiberius, bb8-tiberius and Axum
 
-From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 tiberius 0.13 (async, runtime independent) with the `rustls` feature, bb8 0.9 with bb8-tiberius 0.17, and Axum 0.8. `trust_cert_ca` adds the cluster CA to the operating system's roots rather than replacing them. sqlx has no SQL Server support in current releases.
@@ -205,7 +205,7 @@ This `src/main.rs` replaces the one from tier 1; `src/config.rs` and `src/db.rs`
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint: connect to the current primary's own address (`config.host("192.0.2.11")`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `config.readonly(true)`.
+> Connecting to a node directly is supported, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA: connect to the current primary's own address (`config.host("192.0.2.11")`) with the same settings, then change the address after every switchover or failover. Reports can read from a secondary's own address with `config.readonly(true)`.
 
 ---
 

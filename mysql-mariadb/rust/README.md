@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: Rust sqlx and Axum
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 sqlx 0.8 with the `mysql`, `runtime-tokio` and `tls-native-tls` features, plus tokio. With native TLS, `MySqlSslMode::VerifyCa` checks the chain without the host name. Avoid `tls-rustls` through the HA address: with current rustls releases sqlx still checks the IP address in `VerifyCa` mode, and the connection fails.
@@ -180,7 +180,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 > [!NOTE]
 > **Other ways to connect**
 >
-> Connecting to one node address works and is supported, with `MySqlSslMode::VerifyIdentity` for full verification. sqlx does not move to another node by itself, so it is not the default in this guide; consider it only when the cluster has no HA endpoint.
+> Connecting to one node address works and is supported, with `MySqlSslMode::VerifyIdentity` for full verification. sqlx does not move to another node by itself, so it is not the default in this guide; consider it only when the cluster has no Stratum HA.
 
 ---
 

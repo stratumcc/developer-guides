@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { Redis } from 'ioredis';
 
-const HOST = '192.0.2.50'; // HA endpoint: always the current master
+const HOST = '192.0.2.50'; // Stratum HA: always the current master
 const PORT = 6379;
 const CA_FILE = '/etc/myapp/certs/session-cache-ca.crt';
 

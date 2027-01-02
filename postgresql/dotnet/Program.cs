@@ -4,7 +4,7 @@ const string CaFile = "/etc/myapp/certs/billing-pg-ca.crt";
 
 var connectionString = new NpgsqlConnectionStringBuilder
 {
-    Host = "192.0.2.50", // HA endpoint
+    Host = "192.0.2.50", // Stratum HA
     Port = 5432,
     Database = "billing",
     Username = "billing_app",

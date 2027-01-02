@@ -1,6 +1,6 @@
 # PostgreSQL: Java pgjdbc, HikariCP and Spring Boot
 
-From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: PostgreSQL](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-postgresql.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use the PostgreSQL JDBC driver 42.7 or later. With `sslmode=verify-ca` it checks the certificate chain against `sslrootcert` and skips the host name check.
@@ -20,7 +20,7 @@ import java.util.Properties;
 
 public final class Connect {
   static final String CA_FILE = "/etc/myapp/certs/billing-pg-ca.crt";
-  // HA endpoint: the certificate names the node, so check the chain only.
+  // Stratum HA: the certificate names the node, so check the chain only.
   static final String URL = "jdbc:postgresql://192.0.2.50:5432/billing"
       + "?sslmode=verify-ca&sslrootcert=" + CA_FILE
       + "&connectTimeout=5";
@@ -167,7 +167,7 @@ Hikari passes `data-source-properties` to the driver, which keeps the URL short.
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, pgjdbc takes several hosts in one URL and picks the primary: `jdbc:postgresql://192.0.2.11:5432,192.0.2.12:5432,192.0.2.13:5432/billing?targetServerType=primary&sslmode=verify-full`. Full host name verification works there, because each connection goes to a named node.
+> Without Stratum HA, pgjdbc takes several hosts in one URL and picks the primary: `jdbc:postgresql://192.0.2.11:5432,192.0.2.12:5432,192.0.2.13:5432/billing?targetServerType=primary&sslmode=verify-full`. Full host name verification works there, because each connection goes to a named node.
 
 ---
 

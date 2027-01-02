@@ -4,7 +4,7 @@ import sys
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
-HOST = "192.0.2.50"  # HA endpoint: the proxies route to the primary
+HOST = "192.0.2.50"  # Stratum HA: the proxies route to the primary
 CA_FILE = "/etc/myapp/certs/catalog-mongo-ca.crt"
 
 

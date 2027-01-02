@@ -5,7 +5,7 @@ import psycopg
 
 CA_FILE = "/etc/myapp/certs/billing-pg-ca.crt"
 CONNINFO = (
-    "host=192.0.2.50 port=5432 "  # HA endpoint
+    "host=192.0.2.50 port=5432 "  # Stratum HA
     "dbname=billing user=billing_app "
     f"sslmode=verify-ca sslrootcert={CA_FILE} "
     "connect_timeout=5"

@@ -1,6 +1,6 @@
 # Redis and Valkey: C++ redis-plus-plus
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 redis-plus-plus (on hiredis) must be built with `-DREDIS_PLUS_PLUS_USE_TLS=ON` and hiredis with TLS (`libhiredis_ssl`). hiredis checks the certificate chain against the CA file and does not compare the host name, so the same options work directly and through the HA address. The example needs C++20 (`starts_with`).
@@ -23,7 +23,7 @@ redis-plus-plus (on hiredis) must be built with `-DREDIS_PLUS_PLUS_USE_TLS=ON` a
 using namespace sw::redis;
 using namespace std::chrono_literals;
 
-constexpr const char *HOST = "192.0.2.50"; // HA endpoint
+constexpr const char *HOST = "192.0.2.50"; // Stratum HA
 constexpr int PORT = 6379;
 constexpr const char *CA_FILE = "/etc/myapp/certs/session-cache-ca.crt";
 constexpr int MAX_ATTEMPTS = 5;
@@ -99,7 +99,7 @@ The pool opens a new connection after a broken one, so the next attempt reaches 
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, `SentinelOptions` with the three Sentinels (port 26379), its own `tls` block and password, passed as `Redis(sentinel, "stratum", Role::MASTER, opts, pool_opts)`, asks the Sentinels for the master.
+> Without Stratum HA, `SentinelOptions` with the three Sentinels (port 26379), its own `tls` block and password, passed as `Redis(sentinel, "stratum", Role::MASTER, opts, pool_opts)`, asks the Sentinels for the master.
 
 ---
 

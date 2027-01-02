@@ -7,7 +7,7 @@ import redis.clients.jedis.SslVerifyMode;
 import redis.clients.jedis.exceptions.JedisException;
 
 public class Connect {
-    static final String HOST = "192.0.2.50"; // HA endpoint
+    static final String HOST = "192.0.2.50"; // Stratum HA
     static final int PORT = 6379;
     static final File TRUSTSTORE =
         new File("/etc/myapp/certs/session-cache-ca.p12");

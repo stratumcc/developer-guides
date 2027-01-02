@@ -1,6 +1,6 @@
 # MongoDB and Percona Server for MongoDB: C# and .NET MongoDB.Driver, ASP.NET Core, EF Core and .NET Framework 4.8
 
-From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Use `MongoDB.Driver` 3.x; tiers 1 to 3 run on .NET 8 or later. The .NET driver ignores `tlsCAFile`: either install the cluster CA in the operating system's trust store (on Linux, copy it to `/usr/local/share/ca-certificates/` and run `update-ca-certificates`), or check it in a `ServerCertificateValidationCallback` as below. `ClusterCa.cs` is shared by tiers 1 to 3.
@@ -49,7 +49,7 @@ public static class ClusterCa
 using MongoDB.Bson;
 using MongoDB.Driver;
 
-const string Host = "192.0.2.50:27017"; // HA endpoint
+const string Host = "192.0.2.50:27017"; // Stratum HA
 const string CaFile = "/etc/myapp/certs/catalog-mongo-ca.crt";
 
 var password = Environment.GetEnvironmentVariable("DB_PASSWORD")
@@ -321,7 +321,7 @@ A controller reads with `Mongo.Client.GetDatabase("catalog")`; the `WithRetry` h
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, list the members with `?replicaSet=catalog-mongo` instead of `directConnection=true` and pass `checkName: true`, so the host name is checked too: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses the HA endpoint as its one default.
+> Without Stratum HA, list the members with `?replicaSet=catalog-mongo` instead of `directConnection=true` and pass `checkName: true`, so the host name is checked too: `mongodb://192.0.2.11:27017,192.0.2.12:27017,192.0.2.13:27017/`. The driver then finds the primary and follows elections itself. This works and Stratum's console names it a good choice for drivers that support it; this guide uses Stratum HA as its one default.
 
 ---
 

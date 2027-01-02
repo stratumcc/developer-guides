@@ -5,7 +5,7 @@ use mongodb::{
     Client,
 };
 
-// HA endpoint: the proxies route every connection to the primary.
+// Stratum HA: the proxies route every connection to the primary.
 const URI: &str =
     "mongodb://192.0.2.50:27017/?directConnection=true&w=majority";
 const CA_FILE: &str = "/etc/myapp/certs/catalog-mongo-ca.crt";

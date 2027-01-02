@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster and MariaDB Galera: Java Connector/J, MariaDB Connector/J, HikariCP and Spring Boot
 
-From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Percona XtraDB Cluster and MariaDB Galera](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mysql-mariadb.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 MySQL Connector/J 8.0.13 or later (the examples use 26.10) for Percona XtraDB Cluster, MariaDB Connector/J 3.x or 4.x for MariaDB Galera. Both work with either server. MySQL Connector/J reads the CA from a JKS or PKCS12 trust store, made once with `keytool`; MariaDB Connector/J reads the PEM file directly.
@@ -211,7 +211,7 @@ Spring Framework 7 (Spring Boot 4) has `@Retryable` built in: put `@EnableResili
 > [!NOTE]
 > **Other ways to connect**
 >
-> Both drivers also take a list of node addresses and pick a working node themselves (`jdbc:mysql://192.0.2.11,192.0.2.12,192.0.2.13/orders` with `failOverReadOnly=false`, or `jdbc:mariadb:sequential://...`). This works and is supported, with `VERIFY_IDENTITY` / `verify-full`, but it is not the default in this guide. Consider it only when the cluster has no HA endpoint.
+> Both drivers also take a list of node addresses and pick a working node themselves (`jdbc:mysql://192.0.2.11,192.0.2.12,192.0.2.13/orders` with `failOverReadOnly=false`, or `jdbc:mariadb:sequential://...`). This works and is supported, with `VERIFY_IDENTITY` / `verify-full`, but it is not the default in this guide. Consider it only when the cluster has no Stratum HA.
 
 ---
 

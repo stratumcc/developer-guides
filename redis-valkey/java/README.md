@@ -1,6 +1,6 @@
 # Redis and Valkey: Java Jedis, Lettuce and Spring Boot
 
-From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its HA endpoint. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
+From the [Stratum CC Developer Guide: Redis and Valkey](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-redis-valkey.pdf) (chapter 3). Every file in this folder was run against a real Stratum CC cluster through its Stratum HA. Addresses are documentation examples (192.0.2.x); passwords come from the environment.
 
 
 Jedis 7.2 or later provides `RedisClient` and `SslVerifyMode`. Lettuce 6.1 or later has `SslVerifyMode`. Spring Boot 3.1 or later reads SSL bundles.
@@ -30,7 +30,7 @@ import redis.clients.jedis.SslVerifyMode;
 import redis.clients.jedis.exceptions.JedisException;
 
 public class Connect {
-    static final String HOST = "192.0.2.50"; // HA endpoint
+    static final String HOST = "192.0.2.50"; // Stratum HA
     static final int PORT = 6379;
     static final File TRUSTSTORE =
         new File("/etc/myapp/certs/session-cache-ca.p12");
@@ -170,7 +170,7 @@ While Lettuce reconnects, it queues commands, so a failover often shows up as a 
 spring:
   data:
     redis:
-      host: 192.0.2.50 # HA endpoint
+      host: 192.0.2.50 # Stratum HA
       port: 6379
       password: ${REDIS_PASSWORD}
       timeout: 3s
@@ -233,7 +233,7 @@ Lettuce reconnects by itself, so `@Retryable` is not needed for a failover. Spri
 > [!NOTE]
 > **Other ways to connect**
 >
-> Without an HA endpoint, Jedis (`RedisSentinelClient`), Lettuce (`RedisURI.Builder.sentinel(...)`) and Spring Boot (`spring.data.redis.sentinel.master: stratum` with the three `nodes` on port 26379) ask the Sentinels for the master. Full host name checks work there, because each connection goes to a named node.
+> Without Stratum HA, Jedis (`RedisSentinelClient`), Lettuce (`RedisURI.Builder.sentinel(...)`) and Spring Boot (`spring.data.redis.sentinel.master: stratum` with the three `nodes` on port 26379) ask the Sentinels for the master. Full host name checks work there, because each connection goes to a named node.
 
 ---
 

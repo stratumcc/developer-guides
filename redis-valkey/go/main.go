@@ -14,7 +14,7 @@ import (
 )
 
 const (
-    addr   = "192.0.2.50:6379" // HA endpoint: always the current master
+    addr   = "192.0.2.50:6379" // Stratum HA: always the current master
     caFile = "/etc/myapp/certs/session-cache-ca.crt"
 )
 
