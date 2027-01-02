@@ -30,7 +30,7 @@ Each folder holds the sample code of one chapter of the free [developer guides](
 | [MongoDB and Percona Server for MongoDB](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-mongodb.pdf) | [mongodb/](mongodb/) |
 | [Microsoft SQL Server](https://stratumcc.com/assets/docs/stratum-cc-developer-guide-sql-server.pdf) | [sql-server/](sql-server/) |
 
-The PDFs are also attached to each [release](https://github.com/stratumcc/developer-guides/releases). They explain what each line does, the TLS options of every driver, which errors to retry, and what to do at a failover or a DR switchover.
+The PDFs are also attached to the [latest release](https://github.com/stratumcc/developer-guides/releases/latest). They explain what each line does, the TLS options of every driver, which errors to retry, and what to do at a failover or a DR switchover.
 
 ## Using the samples
 
