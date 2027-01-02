@@ -1,6 +1,6 @@
 # SHA-256 of the PDF guides attached to the release
-7dd378304aa4042839551b113fb5987482167e8d648c5444fc9a7cc02e2abacf  stratum-cc-developer-guide-postgresql.pdf
-670b956fba00e324c78752d7fb977454a81b442cdd635201d422633746c52496  stratum-cc-developer-guide-mysql-mariadb.pdf
-feb71fc2d05bb33c3fe89437b42c08bf9a67e5e6a9302c85ed3d77cd5af46a93  stratum-cc-developer-guide-redis-valkey.pdf
-cc5b244b144cacb23cf25a1ab6c0767ca5e54d0680a897d907fb226df6fa3b8a  stratum-cc-developer-guide-mongodb.pdf
-92b82b55e7ca362b4efb9be76a253ab9d6dae0e49bd878676488542a0935baab  stratum-cc-developer-guide-sql-server.pdf
+9873164f53bee5d8a1bdeab8df7b43bed2ac348991943fc3114fc3bf5e3a29a5  stratum-cc-developer-guide-postgresql.pdf
+07bd82288a6a9699e023bf7144c90c35dc26e8d9980ab113a8b4de314e6044d0  stratum-cc-developer-guide-mysql-mariadb.pdf
+e2cd3a69c617e0a66b9800bf8ffebcde8d8eeca6ad4330a1050185aef1d4ae82  stratum-cc-developer-guide-redis-valkey.pdf
+9ea9449115f1ab85a1a07fda9852d663003e3f78b175ffcb82eda9feb3239198  stratum-cc-developer-guide-mongodb.pdf
+78833b41f7871a5645c487c1d50bdd32afd078cc7a1e9bcfc33ecebc44c2e778  stratum-cc-developer-guide-sql-server.pdf
